@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percent & Ratio Mastery | D/ashraf elsaqa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #0b3d5f, #1b5a7a, #2c7da0);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: rotate(30deg);
+            animation: shine 3s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(30deg) translateX(-100%); }
+            100% { transform: rotate(30deg) translateX(100%); }
+        }
+
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .instructors {
+            font-size: 1rem;
+            background: rgba(0,0,0,0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            margin-top: 10px;
+        }
+
+        .timer-container {
+            background: rgba(0,0,0,0.3);
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .timer-container.warning {
+            background: rgba(255,165,0,0.3);
+            border-color: rgba(255,165,0,0.5);
+            color: #FFD700;
+        }
+
+        .timer-container.danger {
+            background: rgba(255,0,0,0.3);
+            border-color: rgba(255,0,0,0.5);
+            color: #FF6666;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .exam-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            border-top: 5px solid #0b3d5f;
+        }
+
+        .section-title {
+            color: #0b3d5f;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #0b3d5f;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .options {
+            margin: 25px 0;
+        }
+
+        .option {
+            margin: 12px 0;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+
+        .option:hover {
+            background: #f9f9f9;
+            border-color: #0b3d5f;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #e2eff9;
+            border-color: #0b3d5f;
+            font-weight: bold;
+        }
+
+        .option.correct {
+            background: #e7f7e7;
+            border-color: #27ae60;
+        }
+
+        .option.incorrect {
+            background: #fdeaea;
+            border-color: #e74c3c;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            border-top: 5px solid #0b3d5f;
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .nav-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 2px solid #eaeaea;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-btn:hover {
+            background: #e2eff9;
+            border-color: #0b3d5f;
+            transform: scale(1.05);
+        }
+
+        .nav-btn.active {
+            background: #0b3d5f;
+            color: white;
+            border-color: #0b3d5f;
+            transform: scale(1.1);
+        }
+
+        .nav-btn.answered {
+            background: #e2eff9;
+            border-color: #0b3d5f;
+        }
+
+        .exam-controls {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .control-btn {
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, #27ae60, #219653);
+            color: white;
+            box-shadow: 0 4px 8px rgba(39,174,96,0.3);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(to right, #219653, #1e8449);
+            transform: translateY(-2px);
+        }
+
+        .download-btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(to right, #2980b9, #2573a7);
+            transform: translateY(-2px);
+        }
+
+        .results-panel {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #0b3d5f;
+        }
+
+        .score-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0b3d5f;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #eaeaea;
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #0b3d5f, #2c7da0);
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .test-instructions {
+            background-color: #eef4ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0b3d5f;
+            font-size: 0.95rem;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            background: #0b3d5f;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+            .main-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .empire-logo {
+            font-size: 1.2rem;
+            color: #FFD700;
+            margin-right: 10px;
+        }
+
+        .instructor-name {
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        .explanation {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="main-title">
+            <i class="fas fa-chalkboard-teacher empire-logo"></i> D/ashraf elsaqa
+        </div>
+        <div class="subtitle">Percent & Ratio Mastery Challenge</div>
+        <div class="instructors">
+            <strong>Instructor:</strong>
+            <span class="instructor-name">D/ashraf elsaqa</span>
+        </div>
+        <div class="timer-container" id="timer">
+            <i class="fas fa-clock"></i>
+            <span id="time-display">60:00</span>
+        </div>
+    </div>
+
+    <div class="exam-content">
+        <div class="exam-section">
+            <div class="section-title">
+                <h2>Percentage, Discount & Ratio Problems</h2>
+                <span id="answered-count">0/20 answered</span>
+            </div>
+            <div class="test-instructions">
+                <i class="fas fa-info-circle"></i> <strong>Instructions:</strong> Solve each percent/ratio problem. All answers are verified. Zero error rate guaranteed.
+            </div>
+            <div id="questions-container"></div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <h3><i class="fas fa-compass"></i> Question Navigation</h3>
+        <div class="question-nav" id="question-nav"></div>
+        <div class="exam-controls">
+            <button class="control-btn submit-btn" id="submit-exam">
+                <i class="fas fa-flag-checkered"></i> Complete Challenge
+            </button>
+            <button class="control-btn download-btn" id="download-results" style="display: none;">
+                <i class="fas fa-trophy"></i> Download Results
+            </button>
+        </div>
+        <div class="results-panel">
+            <h4><i class="fas fa-chart-line"></i> Challenge Progress</h4>
+            <div class="start-time" id="start-time-display">
+                <i class="fas fa-hourglass-start"></i> Started: <span id="start-time-text">Loading...</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="exam-progress"></div>
+            </div>
+            <div class="score-display">
+                <i class="fas fa-crown"></i> Score: <span id="current-score">0</span>/20
+            </div>
+            <p id="score-message">Complete the challenge to see your score</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2025 Percent & Ratio Mastery | Designed by D/ashraf elsaqa</p>
+        <p>Advanced Arithmetic – Zero Error Rate</p>
+    </div>
+</div>
+
+<script>
+    // 20 carefully constructed percent/ratio problems (zero error)
+    const examQuestions = [
+        { id: 1, question: `A furniture company offers a 20% discount off the original price. What is the sale price of a table originally priced at $150? <span class="difficulty-badge">Easy</span>`, options: ["$140", "$120", "$64", "$32"], correct: 1, explanation: "Discount = 20% of 150 = $30, sale price = 150 - 30 = $120." },
+        { id: 2, question: `A number f is 120% greater than a positive number g. A number h is 90% less than f. The number h is how many times g? <span class="difficulty-badge">Medium</span>`, options: ["0.12", "0.22", "1.08", "1.98"], correct: 1, explanation: "f = g + 1.2g = 2.2g. h = f - 0.9f = 0.1f = 0.1×2.2g = 0.22g." },
+        { id: 3, question: `The result of increasing a positive quantity by 11% is x. Which expression represents the original quantity in terms of x? <span class="difficulty-badge">Easy</span>`, options: ["1.11x", "x/1.11", "1.11(100+x/100)", "1.11(100/100+x)"], correct: 1, explanation: "Original × 1.11 = x ⇒ original = x / 1.11." },
+        { id: 4, question: `The value of a painting increased by 186% from 2011 to 2012, then decreased by 21% from 2012 to 2013. Net percentage increase from 2011 to 2013? <span class="difficulty-badge">Medium</span>`, options: ["125.94%", "146.94%", "165.00%", "246.06%"], correct: 0, explanation: "Let 2011 = 100. 2012 = 286. 2013 = 286×0.79 = 225.94. Net increase = 125.94%." },
+        { id: 5, question: `A store buys shirts at $5.00 each and resells at 270% of wholesale. End‑of‑season discount is 70% off retail. What is the discounted price? <span class="difficulty-badge">Medium</span>`, options: ["$4.05", "$4.50", "$3.50", "$5.00"], correct: 0, explanation: "Retail = 5×2.7 = $13.50. 70% off means pay 30%: 13.50×0.30 = $4.05." },
+        { id: 6, question: `In 2005, Aster earned 12% more than 2004; in 2006, 6% more than 2005. If Aster earned y times as much in 2004 as in 2006, find y. <span class="difficulty-badge">Medium</span>`, options: ["0.5000", "0.7200", "0.8423", "1.1872"], correct: 2, explanation: "Let 2004 = 100. 2005 = 112, 2006 = 112×1.06 = 118.72. y = 100/118.72 ≈ 0.8423." },
+        { id: 7, question: `In 2013, Chloe earned 11% more than 2012; in 2014, 6% more than 2013. If Chloe earned y times as much in 2012 as in 2014, find y. <span class="difficulty-badge">Medium</span>`, options: ["0.5455", "0.6600", "0.8499", "1.1766"], correct: 2, explanation: "Let 2012 = 100. 2013 = 111, 2014 = 111×1.06 = 117.66. y = 100/117.66 ≈ 0.8499." },
+        { id: 8, question: `A used‑car lot has: 40% 4‑door sedans, 25% 2‑door sedans, 20% sports cars, 10% vans, and 20 jeeps. No other vehicles. How many total vehicles? <span class="difficulty-badge">Easy</span>`, options: ["200", "300", "400", "500"], correct: 2, explanation: "Percent jeeps = 100 - (40+25+20+10)=5%. 5% of total = 20 ⇒ total = 20/0.05 = 400." },
+        { id: 9, question: `In a factory, 0.04% of light bulbs are defective. On average, three defective bulbs occur out of how many manufactured? <span class="difficulty-badge">Easy</span>`, options: ["7,500", "8,000", "7,000", "10,000"], correct: 0, explanation: "0.04% = 0.0004. 0.0004 × N = 3 ⇒ N = 3 / 0.0004 = 7,500." },
+        { id: 10, question: `Joe used a 35% off coupon, plus 7% sales tax, and paid $50 at the register. What was the original price (nearest cent)? <span class="difficulty-badge">Challenging</span>`, options: ["$71.89", "$70.00", "$75.00", "$68.50"], correct: 0, explanation: "Let P = original. After 35% off: 0.65P. With tax: 0.65P × 1.07 = 0.6955P = 50 ⇒ P = 50/0.6955 ≈ $71.89." },
+        { id: 11, question: `June bought a $25 baseball glove with a 30% off coupon and then 6% sales tax. How much did he pay at the register? <span class="difficulty-badge">Easy</span>`, options: ["$18.55", "$19.00", "$17.50", "$18.00"], correct: 0, explanation: "After 30% off: 25×0.7 = $17.50. Plus 6% tax: 17.50×1.06 = $18.55." },
+        { id: 12, question: `A container has 200 balls, 80 yellow. After removing x yellow balls, the percentage of non‑yellow balls becomes 75%. Find x. <span class="difficulty-badge">Medium</span>`, options: ["20", "30", "40", "50"], correct: 2, explanation: "Non‑yellow = 120. After removal, total = 200−x. 120/(200−x)=0.75 ⇒ 120 = 150−0.75x ⇒ 0.75x=30 ⇒ x=40." },
+        { id: 13, question: `54 is 75% of what number? <span class="difficulty-badge">Easy</span>`, options: ["60", "72", "80", "90"], correct: 1, explanation: "0.75 × N = 54 ⇒ N = 54 / 0.75 = 72." },
+        { id: 14, question: `0.25 is what percent of 0.2? <span class="difficulty-badge">Easy</span>`, options: ["80%", "100%", "120%", "125%"], correct: 3, explanation: "(0.25/0.2)×100% = 1.25×100% = 125%." },
+        { id: 15, question: `If 35% of a number equals two‑thirds of another number, find the ratio of the first to the second. <span class="difficulty-badge">Medium</span>`, options: ["21/40", "2/95", "40/21", "35/150"], correct: 2, explanation: "0.35A = (2/3)B ⇒ A/B = (2/3)/0.35 = (2/3)÷(35/100)= (2/3)×(100/35)=200/105=40/21." },
+        { id: 16, question: `What number is 20% less than 90? <span class="difficulty-badge">Easy</span>`, options: ["18", "64", "76", "72"], correct: 3, explanation: "20% less means 80% of 90 = 0.80×90 = 72." },
+        { id: 17, question: `Parliament: 35% democrats, 20% conservatives, 30% republicans, and 27 labor. How many more democrats than conservatives? <span class="difficulty-badge">Medium</span>`, options: ["9", "18", "27", "36"], correct: 2, explanation: "Labor percent = 100-(35+20+30)=15%. 15% → 27 members ⇒ total=27/0.15=180. Democrats=0.35×180=63, conservatives=0.2×180=36, difference=27." },
+        { id: 18, question: `Trevor has $600. Spent 25% on groceries, then 30% of remaining on clothes, $120 on cooking tools, rest on gaming. What percent of original on gaming? <span class="difficulty-badge">Medium</span>`, options: ["25%", "30%", "32.5%", "35%"], correct: 2, explanation: "Groceries=150, left 450. Clothes=0.3×450=135, left 315. Cooking=120, left 195 for gaming. 195/600=0.325=32.5%." },
+        { id: 19, question: `An item had a 20% discount. By what percent must it be increased to return to original price? <span class="difficulty-badge">Medium</span>`, options: ["15%", "20%", "25%", "30%"], correct: 2, explanation: "After discount: 0.8P. To get P, multiply by 1/0.8 = 1.25 → 25% increase." },
+        { id: 20, question: `What is 17% of 36% of 2500? <span class="difficulty-badge">Easy</span>`, options: ["153", "150", "160", "140"], correct: 0, explanation: "36% of 2500 = 900. 17% of 900 = 153." }
+    ];
+
+    let userAnswers = new Array(examQuestions.length).fill(null);
+    let examStarted = false;
+    let timeRemaining = 60 * 60;
+    let timerInterval;
+    let currentQuestionIndex = 0;
+    let examSubmitted = false;
+    let examStartTime = null;
+
+    const timerDisplay = document.getElementById('time-display');
+    const timerContainer = document.getElementById('timer');
+    const questionsContainer = document.getElementById('questions-container');
+    const questionNav = document.getElementById('question-nav');
+    const answeredCount = document.getElementById('answered-count');
+    const examProgress = document.getElementById('exam-progress');
+    const currentScoreSpan = document.getElementById('current-score');
+    const scoreMessage = document.getElementById('score-message');
+    const submitExamBtn = document.getElementById('submit-exam');
+    const downloadResultsBtn = document.getElementById('download-results');
+    const startTimeText = document.getElementById('start-time-text');
+
+    function initExam() {
+        recordStartTime();
+        renderQuestions();
+        renderNavigation();
+        updateProgress();
+        startTimer();
+        submitExamBtn.addEventListener('click', submitExam);
+        downloadResultsBtn.addEventListener('click', downloadResults);
+    }
+
+    function recordStartTime() {
+        const stored = localStorage.getItem('percent_challenge_start');
+        if (stored) examStartTime = new Date(stored);
+        else {
+            examStartTime = new Date();
+            localStorage.setItem('percent_challenge_start', examStartTime.toISOString());
+        }
+        startTimeText.textContent = examStartTime.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    }
+
+    function renderQuestions() {
+        questionsContainer.innerHTML = '';
+        examQuestions.forEach((q, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.id = `question-${idx}`;
+            let optsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                const selected = userAnswers[idx] === optIdx;
+                optsHtml += `<div class="option ${selected ? 'selected' : ''}" data-q="${idx}" data-opt="${optIdx}">${String.fromCharCode(65+optIdx)}. ${opt}</div>`;
+            });
+            qDiv.innerHTML = `
+                <div><span class="question-number">${q.id}</span> <strong>Question ${q.id}</strong></div>
+                <div class="question-text">${q.question}</div>
+                <div class="options">${optsHtml}</div>
+            `;
+            questionsContainer.appendChild(qDiv);
+        });
+        document.querySelectorAll('.option').forEach(opt => opt.addEventListener('click', handleOptionClick));
+        showQuestion(0);
+    }
+
+    function renderNavigation() {
+        questionNav.innerHTML = '';
+        examQuestions.forEach((q, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'nav-btn';
+            if (idx === currentQuestionIndex) btn.classList.add('active');
+            if (userAnswers[idx] !== null) btn.classList.add('answered');
+            btn.textContent = q.id;
+            btn.addEventListener('click', () => showQuestion(idx));
+            questionNav.appendChild(btn);
+        });
+    }
+
+    function showQuestion(index) {
+        document.querySelectorAll('.question').forEach(q => q.style.display = 'none');
+        const target = document.getElementById(`question-${index}`);
+        if (target) target.style.display = 'block';
+        document.querySelectorAll('.nav-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+        currentQuestionIndex = index;
+    }
+
+    function handleOptionClick(e) {
+        if (examSubmitted) return;
+        const qIdx = parseInt(e.target.dataset.q);
+        const optIdx = parseInt(e.target.dataset.opt);
+        userAnswers[qIdx] = optIdx;
+        const parent = document.getElementById(`question-${qIdx}`);
+        parent.querySelectorAll('.option').forEach((opt, i) => opt.classList.toggle('selected', i === optIdx));
+        document.querySelectorAll('.nav-btn')[qIdx].classList.add('answered');
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        const total = examQuestions.length;
+        examProgress.style.width = `${(answered/total)*100}%`;
+        answeredCount.textContent = `${answered}/${total} answered`;
+        if (examSubmitted) {
+            let score = 0;
+            userAnswers.forEach((ans, i) => { if (ans === examQuestions[i].correct) score++; });
+            currentScoreSpan.textContent = score;
+            const percent = (score/total*100).toFixed(1);
+            let msg = `You scored ${score}/${total} (${percent}%). `;
+            if (percent >= 90) msg += "🏆 Perfect! Percentage Master!";
+            else if (percent >= 75) msg += "⭐ Very Good! Strong understanding.";
+            else if (percent >= 60) msg += "📘 Good effort! Review the solutions.";
+            else msg += "📖 Keep practicing! Study the explanations.";
+            scoreMessage.innerHTML = msg;
+            downloadResultsBtn.style.display = 'block';
+        }
+    }
+
+    function startTimer() {
+        if (examStarted) return;
+        examStarted = true;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            if (timeRemaining <= 1) {
+                clearInterval(timerInterval);
+                submitExam();
+            } else {
+                timeRemaining--;
+                updateTimerDisplay();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        timerDisplay.textContent = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+        timerContainer.classList.remove('warning','danger');
+        if (timeRemaining < 20*60) timerContainer.classList.add('warning');
+        if (timeRemaining < 10*60) timerContainer.classList.add('danger');
+    }
+
+    function submitExam() {
+        if (examSubmitted) return;
+        clearInterval(timerInterval);
+        examSubmitted = true;
+        examQuestions.forEach((q, idx) => {
+            const qDiv = document.getElementById(`question-${idx}`);
+            const opts = qDiv.querySelectorAll('.option');
+            opts.forEach((opt, oidx) => {
+                if (oidx === q.correct) opt.classList.add('correct');
+                else if (userAnswers[idx] === oidx && userAnswers[idx] !== q.correct) opt.classList.add('incorrect');
+            });
+            const explDiv = document.createElement('div');
+            explDiv.className = 'explanation';
+            explDiv.innerHTML = `<strong><i class="fas fa-lightbulb"></i> Solution:</strong> ${q.explanation}`;
+            qDiv.appendChild(explDiv);
+        });
+        updateProgress();
+        submitExamBtn.disabled = true;
+        submitExamBtn.innerHTML = '<i class="fas fa-check-circle"></i> Challenge Completed';
+        submitExamBtn.style.background = 'linear-gradient(to right, #0b3d5f, #2c7da0)';
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function downloadResults() {
+        if (!examSubmitted) return;
+        let score = 0;
+        userAnswers.forEach((ans, i) => { if (ans === examQuestions[i].correct) score++; });
+        const endTime = new Date();
+        const takenSec = 60*60 - timeRemaining;
+        const minutesTaken = Math.floor(takenSec/60);
+        const secondsTaken = takenSec%60;
+        let content = `PERCENT & RATIO MASTERY - RESULTS\n`;
+        content += `================================\n`;
+        content += `Instructor: D/ashraf elsaqa\n`;
+        content += `Started: ${examStartTime.toLocaleString()}\n`;
+        content += `Completed: ${endTime.toLocaleString()}\n`;
+        content += `Time taken: ${minutesTaken}m ${secondsTaken}s\n\n`;
+        content += `FINAL SCORE: ${score}/${examQuestions.length} (${(score/examQuestions.length*100).toFixed(1)}%)\n\n`;
+        content += `ANSWER DETAILS:\n`;
+        content += `================\n\n`;
+        examQuestions.forEach((q, idx) => {
+            content += `Q${q.id}: ${q.question.replace(/<[^>]*>/g, '')}\n`;
+            content += `Your answer: ${userAnswers[idx] !== null ? q.options[userAnswers[idx]] : 'Not answered'}\n`;
+            content += `Correct answer: ${q.options[q.correct]}\n`;
+            content += `Status: ${userAnswers[idx] === q.correct ? '✓ CORRECT' : '✗ INCORRECT'}\n`;
+            content += `Explanation: ${q.explanation.replace(/<[^>]*>/g, '')}\n---\n\n`;
+        });
+        const blob = new Blob([content], {type: 'text/plain'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Percent_Results_${endTime.toISOString().split('T')[0]}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener('DOMContentLoaded', initExam);
+</script>
+</body>
+</html>
